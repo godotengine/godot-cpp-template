@@ -26,7 +26,7 @@ custom.py
 compile_commands.json
 
 # Ignore files generated for documentation
-/src/gen
+/extension/gen
 
 # Binaries
 *.o
