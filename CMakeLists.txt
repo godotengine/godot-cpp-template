@@ -23,7 +23,7 @@ if(CMAKE_C_COMPILER)
 endif()
 
 # Name for our library:
-set(LIBNAME "EXTENSION-NAME")
+set(LIBNAME "example")
 
 # Target location for the extension .dll
 set(GODOT_PROJECT_DIR "game" CACHE STRING "The directory of a Godot project folder")
@@ -51,7 +51,7 @@ list(APPEND CMAKE_MODULE_PATH
 # Tip: "list" arguments allow you to group multiple variables under a single identifier.
 
 # Now we can specify our own project which will inherit any global cmake properties or variables that have been defined.
-project(EXTENSION_NAME
+project(example
     VERSION 0.0.1
     DESCRIPTION "Godot 4.x+ C++ GDExtension."
     HOMEPAGE_URL "https://github.com/DropgoalVictory/godot-cpp-template"

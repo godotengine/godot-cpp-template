@@ -67,3 +67,4 @@ cmake-build*
 CMakeUserPresets.json
 
 /vcpkg
+/build
