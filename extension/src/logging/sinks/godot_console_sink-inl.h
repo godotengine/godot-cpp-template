@@ -14,12 +14,48 @@ namespace sinks {
 //SPDLOG_INLINE stdout_sink_base<ConsoleMutex>::stdout_sink_base(FILE *file) :
 //		mutex_(ConsoleMutex::mutex()), file_(file), formatter_(details::make_unique<spdlog::pattern_formatter>()) {}
 
+/**
+ * Method to set a color
+ *
+ * @param level a spdlog level
+ * @param colour a Godot BBCode colour: a name ("yellow") or hex ("#ff8800")
+ */
+template <typename ConsoleMutex>
+SPDLOG_INLINE void godot_out_sink<ConsoleMutex>::setColor(level::level_enum level, const std::string &color) {
+	std::lock_guard<mutex_t> lock(this->mutex_);
+	colors.at(level) = color;
+}
+
+/**
+ * Method to set if colors are enabled
+ *
+ * @param enabled true if to be enabled, false otehrwise
+ */
+template <typename ConsoleMutex>
+SPDLOG_INLINE void godot_out_sink<ConsoleMutex>::setColorsEnabled(const bool enabled) {
+	std::lock_guard<mutex_t> lock(this->mutex_);
+	colors_enabled = enabled;
+}
+
+/**
+ * Method to set if BBCode in log text is escaped, so '[' prints literally
+ *
+ * @param escape true to escape, false to pass BBCode through to print_rich
+ */
+template <typename ConsoleMutex>
+SPDLOG_INLINE void godot_out_sink<ConsoleMutex>::setEscapeBbcode(const bool escape) {
+	std::lock_guard<mutex_t> lock(this->mutex_);
+	escape_bbcode = escape;
+}
+
 template <typename ConsoleMutex>
 SPDLOG_INLINE void godot_out_sink<ConsoleMutex>::log(const details::log_msg &msg) {
 	std::lock_guard<mutex_t> lock(this->mutex_);
+	msg.color_range_start = 0;
+	msg.color_range_end = 0;
 	memory_buf_t formatted;
 	this->formatter_->format(msg, formatted);
-
+	
 	// Prevent Godot console from adding extra blank lines
 
 	// Remove line breaks appended by spdlog formatters
@@ -27,6 +63,8 @@ SPDLOG_INLINE void godot_out_sink<ConsoleMutex>::log(const details::log_msg &msg
 	while (!log_str.empty() && (log_str.back() == '\n' || log_str.back() == '\r')) {
 		log_str.pop_back();
 	}
+
+	const std::string &color = colors.at(static_cast<size_t>(msg.level));
 
 	// Then split into lines and print each line separately
 	std::stringstream stringStream(log_str);
@@ -59,8 +97,14 @@ SPDLOG_INLINE void godot_err_sink<ConsoleMutex>::log(const details::log_msg &msg
 
 // stdout sink
 template <typename ConsoleMutex>
-SPDLOG_INLINE godot_out_sink<ConsoleMutex>::godot_out_sink() :
-		stdout_sink<ConsoleMutex>() {}
+SPDLOG_INLINE godot_out_sink<ConsoleMutex>::godot_out_sink() : stdout_sink<ConsoleMutex>() {
+	colors.at(level::trace) = "gray";
+	colors.at(level::debug) = "cyan";
+	colors.at(level::info) = "green";
+	colors.at(level::warn) = "yellow";
+	colors.at(level::err) = "red";
+	colors.at(level::critical) = "magenta";
+}
 
 // stderr sink
 template <typename ConsoleMutex>

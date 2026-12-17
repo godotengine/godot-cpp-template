@@ -21,6 +21,12 @@ value = "%c-%L: %v"
 name = "console_mt"
 type = "godot_out_sink_mt"
 level = "debug"
+# godot sink only: BBCode colour per level, for the part of the pattern between %^ and %$.
+# Named colours (black red green yellow blue magenta pink purple cyan white orange gray)
+# also colour terminal output; "#rrggbb" works in the editor only.
+colors_enabled = true   # optional, default true
+escape_bbcode = true    # optional, default true: '[' in messages prints literally
+colors = { trace = "gray", debug = "cyan", info = "green", warn = "yellow", err = "red", critical = "magenta" }
 
 [[sink]]
 name = "color_console_mt"

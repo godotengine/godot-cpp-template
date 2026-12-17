@@ -9,6 +9,9 @@
 
 #include <spdlog/sinks/stdout_sinks.h>
 
+#include <array>
+#include <string>
+
 namespace spdlog {
 
 namespace sinks {
@@ -17,10 +20,42 @@ template <typename ConsoleMutex>
 class godot_out_sink : public stdout_sink<ConsoleMutex> {
 public:
 	using mutex_t = typename stdout_sink_base<ConsoleMutex>::mutex_t;
-
+	
 	godot_out_sink();
 
 	void log(const details::log_msg &msg) override;
+
+	/**
+	 * Method to set a color
+	 *
+	 * @param level a spdlog level
+	 * @param colour a Godot BBCode colour: a name ("yellow") or hex ("#ff8800")
+	 */
+	void setColor(level::level_enum level, const std::string &color);
+
+	/**
+	 * Method to set if colors are enabled
+	 *
+	 * @param enabled true if to be enabled, false otehrwise
+	 */
+	void setColorsEnabled(bool enabled);
+
+	/**
+	 * Method to set if BBCode in log text is escaped, so '[' prints literally
+	 *
+	 * @param escape true to escape, false to pass BBCode through to print_rich
+	 */
+	void setEscapeBbcode(bool escape);
+	
+protected:
+	// log level -> mapping
+	std::array<std::string, level::n_levels> colors;
+
+	// if log level colors are enabled
+	bool colors_enabled = true;
+
+	// if godot editor window bbcode is escaped
+	bool escape_bbcode = true;
 };
 
 template <typename ConsoleMutex>
