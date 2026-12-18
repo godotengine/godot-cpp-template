@@ -10,6 +10,38 @@ namespace spdlog {
 
 namespace sinks {
 
+namespace godot_sink_detail {
+
+	/**
+	* Convert one line of formatted log text to BBCode for print_rich.
+	*
+	* Wraps [color_start, color_end) in [color=<color>]...[/color] and, if escape is true,
+	* replaces '[' with [lb] so the text prints literally. Offsets are within line (unescaped)
+	* and must not exceed line.size(). An empty color or an empty range means no colour tags.
+	*/
+	inline std::string to_bbcode(const std::string &line, size_t color_start, size_t color_end,
+		const std::string &color, bool escape) {
+		const bool do_color = !color.empty() && color_end > color_start;
+
+		std::string rich;
+		rich.reserve(line.size() + 32);
+		for (size_t i = 0; i < line.size(); ++i) {
+			if (do_color && i == color_start) {
+				rich += "[color=" + color + "]";
+			}
+			if (escape && line[i] == '[') {
+				rich += "[lb]";
+			} else {
+				rich += line[i];
+			}
+			if (do_color && i + 1 == color_end) {
+				rich += "[/color]";
+			}
+		}
+		return rich;
+	}
+} // namespace godot_sink_detail
+
 //template <typename ConsoleMutex>
 //SPDLOG_INLINE stdout_sink_base<ConsoleMutex>::stdout_sink_base(FILE *file) :
 //		mutex_(ConsoleMutex::mutex()), file_(file), formatter_(details::make_unique<spdlog::pattern_formatter>()) {}
@@ -70,7 +102,8 @@ SPDLOG_INLINE void godot_out_sink<ConsoleMutex>::log(const details::log_msg &msg
 	std::stringstream stringStream(log_str);
 	std::string line;
 	while (std::getline(stringStream, line)) {
-		godot::String godot_msg = line.c_str();
+		const std::string rich = godot_sink_detail::to_bbcode(line, 0, line.size(), colors_enabled ? color : std::string(), escape_bbcode);
+		godot::String godot_msg = rich.c_str();
 		godot::UtilityFunctions::print_rich(godot_msg);
 	}
 	fwrite(formatted.data(), sizeof(char), formatted.size(), this->file_);
