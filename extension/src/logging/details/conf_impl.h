@@ -907,6 +907,56 @@ auto setup_syslog_sink(const std::shared_ptr<cpptoml::table> &sink_table)
 
 #endif
 
+template <class GodotOutSink>
+auto setup_godot_out_sink(const std::shared_ptr<cpptoml::table> &sink_table) -> std::shared_ptr<spdlog::sinks::sink> {
+
+    using names::COLORS;
+    using names::COLORS_ENABLED;
+    using names::ESCAPE_BBCODE;
+    using fmt::format;
+	using std::make_shared;
+    using std::string;
+
+    // all are optional fields
+    static constexpr auto DEFAULT_COLORS_ENABLED = true;
+    static constexpr auto DEFAULT_ESCAPE_BBCODE = true;
+
+    auto sink = make_shared<GodotOutSink>();
+
+    sink->setColorsEnabled(value_from_table_or<bool>(sink_table, COLORS_ENABLED, DEFAULT_COLORS_ENABLED));
+
+    sink->setEscapeBbcode(value_from_table_or<bool>(sink_table, ESCAPE_BBCODE, DEFAULT_ESCAPE_BBCODE));
+
+    if (sink_table->contains(COLORS) && !sink_table->get_table(COLORS)) {
+        throw setup_error(format("'{}' must be a table, e.g. {{ info = \"green\" }}", COLORS));
+    }
+
+    // per level colours; levels left out keep the sink's constructor defaults
+    if (const auto colors_table = sink_table->get_table(COLORS)) {
+        for (const auto &entry : *colors_table) {
+            const string &level_name = entry.first;
+
+            // throws on unknown level names, e.g. 'error' instead of 'err'
+            const auto level = level_from_str(level_name);
+
+            if (level == spdlog::level::off) {
+                throw setup_error(format("'{}' cannot set a colour for level 'off'", COLORS));
+            }
+
+            const auto color = entry.second->as<string>();
+
+            // the colour is placed inside [color=...], so brackets would break the tag
+            if (!color || color->get().empty() ||
+                color->get().find_first_of("[]") != string::npos) {
+                throw setup_error(format("'{}.{}' must be a non-empty colour name or #hex with no '[' or ']'", COLORS,
+                    level_name));
+            }
+            sink->setColor(level, color->get());
+        }
+    }
+    return sink;
+}
+
 inline auto sink_from_sink_type(
     const sink_type sink_val, const std::shared_ptr<cpptoml::table> &sink_table)
     -> std::shared_ptr<spdlog::sinks::sink> {
@@ -1017,10 +1067,10 @@ inline auto sink_from_sink_type(
         return make_shared<msvc_sink_mt>();
 #endif
 	case sink_type::GodotOutSinkSt:
-		return make_shared<godot_out_sink_st>();
+		return setup_godot_out_sink<godot_out_sink_st>(sink_table);
 
 	case sink_type::GodotOutSinkMt:
-		return make_shared<godot_out_sink_mt>();
+		return setup_godot_out_sink<godot_out_sink_mt>(sink_table);
 
 	case sink_type::GodotErrSinkSt:
 		return make_shared<godot_err_sink_st>();
