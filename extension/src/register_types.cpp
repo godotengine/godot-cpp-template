@@ -49,6 +49,11 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level) {
 
 	// Example Registration
 	GDREGISTER_CLASS(ExampleClass);
+
+#ifdef RR_NATIVE_TESTS
+	// Register and run the doctest cases under extension/tests (see NativeTests.gd)
+	GDREGISTER_CLASS(NativeTestRunner)
+#endif
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {

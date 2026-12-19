@@ -54,3 +54,4 @@ It triggers automatically for each pushed change. You can find and edit it in [b
 There is also a workflow ([make_build.yml](.github/workflows/make_build.yml)) that builds the GDExtension for all supported platforms that you can use to create releases.
 You can trigger this workflow manually from the `Actions` tab on GitHub.
 After it is complete, you can find the file `godot-cpp-template.zip` in the `Artifacts` section of the workflow run.
+

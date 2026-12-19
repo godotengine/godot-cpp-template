@@ -30,7 +30,7 @@ jobs:
             { platform: ios, arch: arm64, os: macos-latest },
             { platform: web, arch: wasm32, os: ubuntu-22.04 },
           ]
-        target-type: [template_debug, template_release]
+        build_type: [Debug, Release]
         float-precision: [single]
 
     runs-on: ${{ matrix.target.os }}
@@ -40,6 +40,17 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: true
+
+      # Clone vcpkg repository into vcpkg
+      # we keep this external to avoid local duplication
+      - name: Checkout vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: 'cea592f4772491abdb7c483387a59ea89889f4be'
+
+      - name: Setup MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
 
       # Add linux x86_32 toolchain
       - name: Install multilib support
@@ -56,24 +67,27 @@ jobs:
 
       # Build GDExtension (with caches)
 
-      - name: Restore .scons_cache
-        uses: ./godot-cpp/.github/actions/godot-cache-restore
-        with:
-          scons-cache: ${{ github.workspace }}/.scons-cache/
-          cache-name: ${{ matrix.target.platform }}_${{ matrix.target.arch }}_${{ matrix.float-precision }}_${{ matrix.target-type }}
-
-      - name: Build GDExtension Debug Build
-        shell: sh
+      - name: Configure CMake
         env:
-          SCONS_CACHE: ${{ github.workspace }}/.scons-cache/
+          # Override Package  Manager Root
+          VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+        shell: bash
         run: |
-          scons target=${{ matrix.target-type }} platform=${{ matrix.target.platform }} arch=${{ matrix.target.arch }} precision=${{ matrix.float-precision }}
+          CMAKE_ARGS=(
+            -B "${{ github.workspace }}/.out"
+            -DCMAKE_CXX_COMPILER=${{ matrix.compiler_cxx }}
+            -DCMAKE_C_COMPILER=${{ matrix.compiler_c }}
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+            -S "${{ github.workspace }}"
+            -G Ninja
+          )
+          if [ "${{ matrix.target.platform }}" = "macos" ] && [ "${{ matrix.target.arch }}" = "universal" ]; then
+            CMAKE_ARGS+=(-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64")
+          fi
+          cmake "${CMAKE_ARGS[@]}"
 
-      - name: Save .scons_cache
-        uses: ./godot-cpp/.github/actions/godot-cache-save
-        with:
-          scons-cache: ${{ github.workspace }}/.scons-cache/
-          cache-name: ${{ matrix.target.platform }}_${{ matrix.target.arch }}_${{ matrix.float-precision }}_${{ matrix.target-type }}
+      - name: Build
+        run: cmake --build ${{ github.workspace }}/.out --config ${{ matrix.build_type }} --target example --parallel
 
       # Clean up compilation files
       - name: Windows - Delete compilation files
