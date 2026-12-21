@@ -12,6 +12,10 @@
 
 #include "example_class.h"
 
+#ifdef RR_NATIVE_TESTS
+#include "../tests/native_test_runner.h"
+#endif
+
 using namespace godot;
 
 void initialize_logging() {
