@@ -1,0 +1,95 @@
+# level is optional for both sinks and loggers
+# level for error logging is 'err', not 'error'
+# _st => single threaded, _mt => multi threaded
+# syslog_sink is automatically thread-safe by default, no need for _mt suffix
+
+# max_size supports suffix
+# - T (terabyte)
+# - G (gigabyte)
+# - M (megabyte)
+# - K (kilobyte)
+# - or simply no suffix (byte)
+
+# check out https: // github.com/gabime/spdlog/wiki/3.-Custom-formatting
+global_pattern = "[%Y-%m-%dT%T%z] [%L] <%n>: %v"
+
+[[pattern]]
+name = "terse"
+value = "%c-%L: %v"
+
+[[sink]]
+name = "console_mt"
+type = "godot_out_sink_mt"
+level = "debug"
+# godot sink only: BBCode colour per level, for the part of the pattern between %^ and %$.
+# Named colours (black red green yellow blue magenta pink purple cyan white orange gray)
+# also colour terminal output; "#rrggbb" works in the editor only.
+colors_enabled = true   # optional, default true
+escape_bbcode = true    # optional, default true: '[' in messages prints literally
+colors = { trace = "gray", debug = "cyan", info = "green", warn = "yellow", err = "red", critical = "magenta" }
+
+[[sink]]
+name = "color_console_mt"
+type = "color_stdout_sink_mt"
+level = "debug"
+
+[[sink]]
+name = "file_out"
+type = "basic_file_sink_mt"
+filename = "log/godot-cpp-template.log"
+# truncate field is optional
+# truncate = false (default)
+level = "info"
+# optional flag to indicate the set - up to create the log dir first
+create_parent_dir = true
+
+[[sink]]
+name = "file_err"
+type = "basic_file_sink_mt"
+filename = "log/godot-cpp-template-err.log"
+truncate = true
+level = "err"
+# to show that create_parent_dir is indeed optional(defaults to false)
+create_parent_dir = true
+
+[[sink]]
+name = "null_sink_mt"
+type = "null_sink_mt"
+
+[[logger]]
+name = "root"
+sinks = [
+	"console_mt", "color_console_mt",
+	"file_out", "file_err",
+	"null_sink_mt"]
+level = "trace"
+flush_level = "trace"
+
+# Async
+
+[global_thread_pool]
+queue_size = 8192
+num_threads = 1
+
+[[thread_pool]]
+name = "tp"
+queue_size = 4096
+num_threads = 2
+
+[[logger]]
+type = "async"
+name = "global_async"
+sinks = ["console_mt"]
+level = "debug"
+flush_level = "debug"
+pattern = "terse"
+
+[[logger]]
+type = "async"
+name = "local_async"
+sinks = ["console_mt"]
+level = "debug"
+flush_level = "debug"
+pattern = "terse"
+thread_pool = "tp"
+overflow_policy = "overrun_oldest"  # block (default) | overrun_oldest

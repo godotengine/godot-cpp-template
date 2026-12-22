@@ -4,9 +4,11 @@
 name: Continuous Integration
 on:
   workflow_call:
-  push:
   pull_request:
   merge_group:
+
+env:
+  VCPKG_ROOT: '${{ github.workspace }}/vcpkg'
 
 jobs:
   build:
@@ -19,29 +21,50 @@ jobs:
         # while still achieving adequate coverage.
         # To make a full build with all combinations, use the make_build.yml workflow instead.
         include:
-          - target: { platform: linux, arch: x86_64, os: ubuntu-22.04 }
-            target-type: template_debug
+          - target: { platform: linux, arch: x86_64, os: ubuntu-24.04 }
+            build_type: Debug
+            compiler_c: gcc
+            compiler_cxx: g++
             float-precision: double
           - target: { platform: windows, arch: x86_64, os: windows-latest }
-            target-type: template_release
+            build_type: Release
+            compiler_c: cl
+            compiler_cxx: cl
             float-precision: single
           - target: { platform: macos, arch: universal, os: macos-latest }
-            target-type: template_debug
+            build_type: Debug
+            compiler_c: clang
+            compiler_cxx: clang++
             float-precision: single
-          - target: { platform: android, arch: arm64, os: ubuntu-22.04 }
-            target-type: template_debug
+          - target: { platform: android, arch: arm64, os: ubuntu-24.04 }
+            build_type: Debug
+            compiler_c: gcc
+            compiler_cxx: g++
             float-precision: single
-          - target: { platform: web, arch: wasm32, os: ubuntu-22.04 }
-            target-type: template_release
+          - target: { platform: web, arch: wasm32, os: ubuntu-24.04 }
+            build_type: Release
+            compiler_c: gcc
+            compiler_cxx: g++
             float-precision: double
 
-    runs-on: ${{ matrix.target.os }}
+    runs-on: "${{ matrix.target.os }}"
     steps:
       # Clone this repository
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: true
+
+      # Clone vcpkg repository into vcpkg
+      # we keep this external to avoid local duplication
+      - name: Checkout vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: 'cea592f4772491abdb7c483387a59ea89889f4be'
+
+      - name: Setup MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
 
       # Lint
       #- name: Setup clang-format
@@ -67,22 +90,72 @@ jobs:
           em-version: 3.1.62
 
       # Build GDExtension (with caches)
-
-      - name: Restore .scons_cache
-        uses: ./godot-cpp/.github/actions/godot-cache-restore
-        with:
-          scons-cache: ${{ github.workspace }}/.scons-cache/
-          cache-name: ${{ matrix.target.platform }}_${{ matrix.target.arch }}_${{ matrix.float-precision }}_${{ matrix.target-type }}
-
-      - name: Build GDExtension Debug Build
-        shell: sh
+      - name: Configure CMake
         env:
-          SCONS_CACHE: ${{ github.workspace }}/.scons-cache/
+          # Override Package  Manager Root
+          VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+        shell: bash
         run: |
-          scons target=${{ matrix.target-type }} platform=${{ matrix.target.platform }} arch=${{ matrix.target.arch }} precision=${{ matrix.float-precision }}
+          CMAKE_ARGS=(
+            -B "${{ github.workspace }}/.out"
+            -DCMAKE_CXX_COMPILER=${{ matrix.compiler_cxx }}
+            -DCMAKE_C_COMPILER=${{ matrix.compiler_c }}
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+            -S "${{ github.workspace }}"
+            -G Ninja
+          )
+          if [ "${{ matrix.target.platform }}" = "macos" ] && [ "${{ matrix.target.arch }}" = "universal" ]; then
+            CMAKE_ARGS+=(-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64")
+          fi
+          cmake "${CMAKE_ARGS[@]}"
 
-      - name: Save .scons_cache
-        uses: ./godot-cpp/.github/actions/godot-cache-save
+      - name: Build
+        run: cmake --build ${{ github.workspace }}/.out --config ${{ matrix.build_type }} --target example --parallel
+
+  gdunit-tests:
+    # Runs the gdUnit4 GDScript test suites (game/src/tests). Builds its own linux/Debug copy of
+    # the extension rather than depending on the `build` job's matrix output, since that job
+    # doesn't upload artifacts for other jobs to consume.
+    runs-on: ubuntu-24.04
+    # gdUnit4-action publishes test-report.xml as a GitHub Check Run, which needs checks: write
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
         with:
-          scons-cache: ${{ github.workspace }}/.scons-cache/
-          cache-name: ${{ matrix.target.platform }}_${{ matrix.target.arch }}_${{ matrix.float-precision }}_${{ matrix.target-type }}
+          submodules: true
+
+      - name: Checkout vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: 'cea592f4772491abdb7c483387a59ea89889f4be'
+
+      - name: Setup godot-cpp
+        uses: ./godot-cpp/.github/actions/setup-godot-cpp
+        with:
+          platform: linux
+
+      - name: Configure CMake
+        shell: bash
+        run: |
+          cmake -B "${{ github.workspace }}/.out" \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_C_COMPILER=gcc \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DEXTENSION_NATIVE_TESTS=ON \
+            -S "${{ github.workspace }}" \
+            -G Ninja
+
+      - name: Build
+        run: cmake --build ${{ github.workspace }}/.out --config Debug --target example --parallel
+
+      # Downloads a matching Godot editor binary and runs the gdUnit4 suites under game/src/tests
+      # via its CI runner (GdUnitTestCIRunner), publishing a JUnit report.
+      - name: Run gdUnit4 tests
+        uses: godot-gdunit-labs/gdUnit4-action@v1.3.2
+        with:
+          godot-version: '4.7'
+          paths: 'res://src/tests'
+          project_dir: ./game/

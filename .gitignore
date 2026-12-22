@@ -3,10 +3,20 @@
 .godot/
 
 # Ignore library files but not the gdextension file
-/bin/**
-!project/bin/*.gdextension
-
-# Ignore scons database
+game/bin/*
+!game/bin/android
+game/bin/android/*
+!game/bin/android/.gitkeep
+!game/bin/linux
+game/bin/linux/*
+!game/bin/linux/.gitkeep
+!game/bin/macos
+game/bin/macos/*
+!game/bin/macos/.gitkeep
+!game/bin/windows
+game/bin/windows/*
+!game/bin/windows/.gitkeep
+!game/bin/*.gdextension
 .sconsign*.dblite
 
 # Ignore custom.py
@@ -16,7 +26,7 @@ custom.py
 compile_commands.json
 
 # Ignore files generated for documentation
-/src/gen
+/extension/gen
 
 # Binaries
 *.o
@@ -35,6 +45,7 @@ compile_commands.json
 *.includes
 *.idb
 *.exp
+*.dll
 
 # Other stuff
 *.log
@@ -44,9 +55,16 @@ compile_commands.json
 !.vscode/extensions.json
 .DS_Store
 
+# Visual Studio
+/.vs
+/out
+
 # Jetbrains
 .idea/
 
 # Cmake
 cmake-build*
 CMakeUserPresets.json
+
+/vcpkg
+/build

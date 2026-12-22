@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "documentation": "https://github.com/microsoft/vcpkg/blob/master/docs/users/manifests.md",
+  "name": "example",
+  "version": "0.0.1",
+  "builtin-baseline": "cea592f4772491abdb7c483387a59ea89889f4be",
+  "dependencies": ["spdlog", "ms-gsl", "doctest"]
+}
