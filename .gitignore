@@ -1,5 +1,3 @@
-# Godot auto generated files
-*.gen.*
 # Godot 4+ specific ignores
 .godot/
 
@@ -20,6 +18,33 @@ game/bin/windows/*
 !game/bin/*.gdextension
 .sconsign*.dblite
 
+# IDE and OS specific
+.idea/
+.vscode/
+!.vscode/extensions.json#
+.DS_Store
+
+# Potential build/output folders
+build/
+bin/
+out/
+
+# Package Managers
+/vcpkg
+
+# Binaries
+*.o
+*.obj
+*.lib
+*.config
+*.dll
+
+# Logs
+*.log
+
+# Translations
+*.translation
+
 # Ignore custom.py
 custom.py
 
@@ -28,66 +53,3 @@ compile_commands.json
 
 # Ignore files generated for documentation
 /extension/gen
-# Godot-specific ignores
-.import/
-export.cfg
-export_presets.cfg
-
-# Imported translations (automatically generated from CSV files)
-*.translation.godot/
-*.translation
-# Binaries
-*.o
-*.os
-*.so
-*.obj
-*.bc
-*.pyc
-*.dblite
-*.pdb
-*.lib
-*.config
-*.creator
-*.creator.user
-*.files
-*.includes
-*.idb
-*.exp
-*.dll
-
-# Mono-specific ignores
-.mono/
-data_*/
-mono_crash.*.json
-# Other stuff
-*.log
-
-# Export folders
-exports/
-Exports/
-# VSCode
-.vscode/*
-!.vscode/extensions.json
-.DS_Store
-
-# IDE and OS specific
-.vscode/
-# Visual Studio
-/.vs
-/out
-
-# Jetbrains
-.idea/
-.DS_Store
-
-# Dev specific
-.dev_scripts/
-# Cmake
-cmake-build*
-CMakeUserPresets.json
-
-# Plugin specific
-addons/script-ide/
-addons/ef_ds_uids/
-/vcpkg
-/build
