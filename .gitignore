@@ -1,5 +1,6 @@
 # Godot auto generated files
 *.gen.*
+# Godot 4+ specific ignores
 .godot/
 
 # Ignore library files but not the gdextension file
@@ -27,7 +28,14 @@ compile_commands.json
 
 # Ignore files generated for documentation
 /extension/gen
+# Godot-specific ignores
+.import/
+export.cfg
+export_presets.cfg
 
+# Imported translations (automatically generated from CSV files)
+*.translation.godot/
+*.translation
 # Binaries
 *.o
 *.os
@@ -47,24 +55,39 @@ compile_commands.json
 *.exp
 *.dll
 
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
 # Other stuff
 *.log
 
+# Export folders
+exports/
+Exports/
 # VSCode
 .vscode/*
 !.vscode/extensions.json
 .DS_Store
 
+# IDE and OS specific
+.vscode/
 # Visual Studio
 /.vs
 /out
 
 # Jetbrains
 .idea/
+.DS_Store
 
+# Dev specific
+.dev_scripts/
 # Cmake
 cmake-build*
 CMakeUserPresets.json
 
+# Plugin specific
+addons/script-ide/
+addons/ef_ds_uids/
 /vcpkg
 /build
