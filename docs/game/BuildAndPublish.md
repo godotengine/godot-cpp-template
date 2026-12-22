@@ -55,10 +55,10 @@ For that, you'll need first to create an Apple developer account (99USD/year). T
 
 Go to your Github repository Settings > Secrets and Variables > Actions. Then, select the **Variables** tab.
 
-Create two **Repository Variables**: `GODOT_VERSION` and `EXPORT_NAME`. 
+Create two **Repository Variables**: `GODOT_VERSION` and `EXPORT_NAME`.
 
-> [!NOTE]  
-> Repository variables will be available for this Github repository only, [but you can do more complex stuff if required](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables).  
+> [!NOTE]
+> Repository variables will be available for this Github repository only, [but you can do more complex stuff if required](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables).
 > Using variables is great, because repo admins can still see these values in Github and edit them.
 
 Change the `EXPORT_NAME` to fit the name of your game. This will be the name of the file your players download.
@@ -82,7 +82,7 @@ By default, the workflow file tries to build configs named `Web`, `Linux`, `macO
 
 #### Deleting a platform
 
-If you **don't want** to export to one platform, **delete** the build jobs and the publish steps in the `build-and-publish.yml`.  
+If you **don't want** to export to one platform, **delete** the build jobs and the publish steps in the `build-and-publish.yml`.
 
 For example, if you don't want to export for macOS, delete this part which builds the artifact:
 
@@ -146,7 +146,7 @@ If you want to export to a **new** platform, **copy paste** the build job and ad
 
 In the build job, change:
    1. the name of the **export config** that you created in Godot.
-   2. the paths in which the build artifact is created.  
+   2. the paths in which the build artifact is created.
 
 For example:
 
@@ -190,7 +190,7 @@ Create two **Repository Variables**: `ITCH_USERNAME` and `ITCH_GAME`.
 
 You should have something like this (with your real username and your real game name instead, and any other repository variables):
 
-![github variables](../media/build-and-publish/github-variables.png)
+![github variables](/game/media/build-and-publish/github-variables.png)
 
 ### 3. Create a `BUTLER_API_KEY` Github secret
 
@@ -210,7 +210,7 @@ You should have something like this (with your real username and your real game 
 
    This should open your browser. Login and allow butler to access your account.
 
-   ![Authorize butler](../media/build-and-publish/authorize_butler.png)
+   ![Authorize butler](/game/media/build-and-publish/authorize_butler.png)
 
    In the terminal, the login flow will conclude with something like this:
 
@@ -232,7 +232,7 @@ You should have something like this (with your real username and your real game 
 
    Create a new **Repository Secret** with name `BUTLER_API_KEY` (this secret will be available only in this repository). Inside, paste the 40 characters string of the previous step.
 
-   ![github secrets](../media/build-and-publish/github-secrets.png)
+   ![github secrets](/game/media/build-and-publish/github-secrets.png)
 
    > It's important to use Github Secrets here because their values are encrypted and hidden from everyone, even repo admins. This ensures privacy and security.
 
@@ -255,19 +255,19 @@ A new release will trigger the `build-and-publish.yml` workflow, which will **bu
 
 It may happen that you don't see the HTML version of your game as playable, but just as a file.
 
-![no html](../media/build-and-publish/itch_html_missing.png)
+![no html](/game/media/build-and-publish/itch_html_missing.png)
 
 What you need to do is edit your itch project to change the **Kind of project** to be **HTML** instead of **Downloadable**.
 
-![kind of project](../media/build-and-publish/itch_kind_of_project.png)
+![kind of project](/game/media/build-and-publish/itch_kind_of_project.png)
 
 Then, edit the `html5` channel and toggle **This file will be played in the browser**.
 
-![html5 setting](../media/build-and-publish/itch_html_setting.png)
+![html5 setting](/game/media/build-and-publish/itch_html_setting.png)
 
 Going back to your project page, you should now see the HTML version of your game playable in the browser on itch.io page.
 
-![Playable game](../media/build-and-publish/itch_playable.png)
+![Playable game](/game/media/build-and-publish/itch_playable.png)
 
 ## Next steps
 

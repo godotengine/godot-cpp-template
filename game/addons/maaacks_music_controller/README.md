@@ -1,9 +1,9 @@
-![Package Icon](/media/music_controller-icon-black-transparent-256x256.png)  
+![Package Icon](/game/media/music_controller-icon-black-transparent-256x256.png)
 
 # Godot Music Controller
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/Maaack/Godot-Music-Controller)
 ![GitHub Release Date](https://img.shields.io/github/release-date/Maaack/Godot-Music-Controller)
-[![Discord members](https://img.shields.io/discord/772191827570720798.svg?label=&logo=discord&logoColor=ffffff)](https://discord.gg/AyZrJh5AMp)  
+[![Discord members](https://img.shields.io/discord/772191827570720798.svg?label=&logo=discord&logoColor=ffffff)](https://discord.gg/AyZrJh5AMp)
 
 This music controller keeps music playing between scenes and blends tracks.
 
@@ -11,7 +11,7 @@ For *Godot 4.8* (4.3+ compatible)
 
 [Example on itch.io](https://maaack.itch.io/godot-game-template) of *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)*, which includes additional features.
 
-This addon was originally made for Godot Wild Jam. To avoid ethical concerns and to be compatible with that jam, this repo has a no AI/LLM-generated output policy. Please open an [issue](https://github.com/Maaack/Godot-Music-Controller/issues) if there is a violation.  
+This addon was originally made for Godot Wild Jam. To avoid ethical concerns and to be compatible with that jam, this repo has a no AI/LLM-generated output policy. Please open an [issue](https://github.com/Maaack/Godot-Music-Controller/issues) if there is a violation.
 
 ## Objective
 
@@ -19,7 +19,7 @@ Setup blending between audio stream players in your scenes within 5 minutes.
 
 ### Extras or Components
 
-Users that want additional features can try *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)* or other options from the [plugin suite](/docs/PluginSuite.md).  
+Users that want additional features can try *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)* or other options from the [plugin suite](/docs/game/PluginSuite.md).
 
 ## Installation
 
@@ -38,29 +38,29 @@ While editing a project in *Godot*:
 8.  Enable the plugin from the **Project > Project Settings > Plugins** tab.
 
 ## Usage
-Open up the `music_controller.tscn` autoload scene and adjust the *Fade In/Out Duration*.  
+Open up the `music_controller.tscn` autoload scene and adjust the *Fade In/Out Duration*.
 
-Refer to [Blending Music](/docs/BlendingMusic.md) for more details.
+Refer to [Blending Music](/docs/game/BlendingMusic.md) for more details.
 
 ### More Documentation
 
-[Automatic Updating](/docs/AutomaticUpdating.md)  
+[Automatic Updating](/docs/game/AutomaticUpdating.md)
 
 ## Featured
 
-| Crumbling Castle | Dungeon Bodega Simulator | Lucky Break |  
+| Crumbling Castle | Dungeon Bodega Simulator | Lucky Break |
 | :-------:| :-------: | :-------: |
-| ![Crumbling Castle](/media/thumbnail-game-crumbling-castle.png) | ![Dungeon Bodega Simulator](/media/thumbnail-game-dungeon-bodega-simulator.png) | ![Lucky Break](/media/thumbnail-game-lucky-break.png) |
+| ![Crumbling Castle](/game/media/thumbnail-game-crumbling-castle.png) | ![Dungeon Bodega Simulator](/game/media/thumbnail-game-dungeon-bodega-simulator.png) | ![Lucky Break](/game/media/thumbnail-game-lucky-break.png) |
 | [Play on itch.io](https://maaack.itch.io/crumbling-castle) |  [Play on Steam](https://store.steampowered.com/app/3458180/Dungeon_Bodega_Simulator/)  | [Play on Steam](https://store.steampowered.com/app/4155880/Lucky_Break/)  |
 
-[All Shared Games](/docs/GamesMade.md)  
+[All Shared Games](/docs/game/GamesMade.md)
 
 ## Community
 
-Join the [Discord server](https://discord.gg/AyZrJh5AMp) and share your work with others. It's also a space for getting or giving feedback, and asking for help. 
+Join the [Discord server](https://discord.gg/AyZrJh5AMp) and share your work with others. It's also a space for getting or giving feedback, and asking for help.
 
 ## Links
-[Attribution](/addons/maaacks_music_controller/ATTRIBUTION.md)  
-[License](/addons/maaacks_music_controller/LICENSE.txt)  
-[Godot Asset Store](https://store.godotengine.org/asset/maaack/maaacks-music-controller/)  
-[Godot Asset Library](https://godotengine.org/asset-library/asset/2898)  
+[Attribution](/addons/maaacks_music_controller/ATTRIBUTION.md)
+[License](/addons/maaacks_music_controller/LICENSE.txt)
+[Godot Asset Store](https://store.godotengine.org/asset/maaack/maaacks-music-controller/)
+[Godot Asset Library](https://godotengine.org/asset-library/asset/2898)

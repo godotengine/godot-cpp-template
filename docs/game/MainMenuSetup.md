@@ -7,14 +7,14 @@ The main menu by default is `main_menu.tscn`. The path to the main menu is set i
 
 Alternatively, the path to the main menu can be set directly in the following scenes:
 
-- `opening.tscn`  
-- `pause_menu_layer.tscn`  
-- `game.tscn` (`level_manager.gd`)  
-- `end_credits.tscn`  
+- `opening.tscn`
+- `pause_menu_layer.tscn`
+- `game.tscn` (`level_manager.gd`)
+- `end_credits.tscn`
 
-> [!IMPORTANT]  
-> Animations from 4.6 are not fully backwards compatible.  
-> If using `main_menu_with_animations.tscn`, the scene will show a gray screen for Godot versions < 4.6.  
+> [!IMPORTANT]
+> Animations from 4.6 are not fully backwards compatible.
+> If using `main_menu_with_animations.tscn`, the scene will show a gray screen for Godot versions < 4.6.
 > It is recommended to use the latest version of Godot, or add custom animations to `main_menu.tscn`, instead.
 
 ## Clear Inheritance
@@ -32,22 +32,22 @@ The positions and anchor presets of the UI elements can be adjusted to match mos
 ## Scene Structure
 Some designs may require rearranging the nodes in the scene tree. This is easier once the inheritance to the parent scene is cleared. However, if editing `main_menu_with_animations.tscn`, keep in mind that there are animations, and moving elements outside of the animated containers may have undesired effects.
 
-## 3D Background 
+## 3D Background
 If adding a 3D background to the menu, a 3D world node in the scene tree should normally display behind the control nodes. Using a `SubViewport` with the 3D world node attached to that adds a degree of control over scaling. Adding that into a `SubViewportContainer` provides even more fine-tune control of layering and makes it easy to add a texture shader to the whole background.
 
 ## Level Select
 
-A basic level select scene is available to add to the menu. In `main_menu.tscn`, click the root `MainMenu` node in the Scene tree.  
-![Select MainMenu node](/media/documentation/select-main-menu-node.png)  
+A basic level select scene is available to add to the menu. In `main_menu.tscn`, click the root `MainMenu` node in the Scene tree.
+![Select MainMenu node](/game/media/documentation/select-main-menu-node.png)
 
-Then select the folder icon for `Level Select Packed Scene` in the Inspector.  
-![Set Level Select Packed Scene](/media/documentation/select_level_select_packed_scene.png)  
+Then select the folder icon for `Level Select Packed Scene` in the Inspector.
+![Set Level Select Packed Scene](/game/media/documentation/select_level_select_packed_scene.png)
 
-Search for "level_select" and  select `level_select_menu.tscn`.  
-![Find and select level_select_menu scene](/media/documentation/select_level_select_menu_scene.png)  
+Search for "level_select" and  select `level_select_menu.tscn`.
+![Find and select level_select_menu scene](/game/media/documentation/select_level_select_menu_scene.png)
 
-> [!NOTE]  
-> The button will appear on the main menu when the player has reached the second level.  
+> [!NOTE]
+> The button will appear on the main menu when the player has reached the second level.
 
 Levels can be added to the menu by inspecting the `SceneLister` and either selecting a directory to automatically read scene files from, or populating the files array manually.
 

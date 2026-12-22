@@ -1,9 +1,9 @@
-![Package Icon](/media/scene_loader-icon-black-transparent-256x256.png)  
+![Package Icon](/game/media/scene_loader-icon-black-transparent-256x256.png)
 
 # Godot Scene Loader
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/Maaack/Godot-Scene-Loader)
 ![GitHub Release Date](https://img.shields.io/github/release-date/Maaack/Godot-Scene-Loader)
-[![Discord members](https://img.shields.io/discord/772191827570720798.svg?label=&logo=discord&logoColor=ffffff)](https://discord.gg/AyZrJh5AMp)  
+[![Discord members](https://img.shields.io/discord/772191827570720798.svg?label=&logo=discord&logoColor=ffffff)](https://discord.gg/AyZrJh5AMp)
 
 A scene loader with loading screen, progress bar, and error handling.
 
@@ -11,7 +11,7 @@ For *Godot 4.8* (4.3+ compatible)
 
 [Example on itch.io](https://maaack.itch.io/godot-game-template) of *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)*, which includes additional features.
 
-This addon was originally made for Godot Wild Jam. To avoid ethical concerns and to be compatible with that jam, this repo has a no AI/LLM-generated output policy. Please open an [issue](https://github.com/Maaack/Godot-Scene-Loader/issues) if there is a violation.  
+This addon was originally made for Godot Wild Jam. To avoid ethical concerns and to be compatible with that jam, this repo has a no AI/LLM-generated output policy. Please open an [issue](https://github.com/Maaack/Godot-Scene-Loader/issues) if there is a violation.
 
 ## Objective
 
@@ -19,11 +19,11 @@ Add a loading screen with a progress bar in-between your scene transitions.
 
 ### Extras or Components
 
-Users that want additional features can try *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)* or other options from the [plugin suite](/docs/PluginSuite.md).  
+Users that want additional features can try *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)* or other options from the [plugin suite](/docs/game/PluginSuite.md).
 
 ## Installation
 
-*Maaack's Scene Loader* is available in both the *Godot Asset Library* and the *Godot Asset Store*. It is available as a plugin, meaning it can be added to an existing project. 
+*Maaack's Scene Loader* is available in both the *Godot Asset Library* and the *Godot Asset Store*. It is available as a plugin, meaning it can be added to an existing project.
 
 ### Existing Project
 While editing a project in *Godot*:
@@ -43,33 +43,33 @@ Change scenes in your project using paths by calling `SceneLoader.load_scene(_pa
 
 ### More Documentation
 
-[Loading Scenes](/docs/LoadingScenes.md)  
-[Automatic Updating](/docs/AutomaticUpdating.md)  
+[Loading Scenes](/docs/game/LoadingScenes.md)
+[Automatic Updating](/docs/game/AutomaticUpdating.md)
 
 ## Media
 
 ### Screenshots
 
-![Loading 33%](/media/screenshot-6-loading-screen-1.png)  
-![Still Loading 69%](/media/screenshot-6-loading-screen-3.png)  
-![Stalled Loaded 69%](/media/screenshot-6-loading-screen-4.png)  
-[More Screenshots](/docs/Screenshots.md)  
+![Loading 33%](/game/media/screenshot-6-loading-screen-1.png)
+![Still Loading 69%](/game/media/screenshot-6-loading-screen-3.png)
+![Stalled Loaded 69%](/game/media/screenshot-6-loading-screen-4.png)
+[More Screenshots](/docs/game/Screenshots.md)
 
 ## Featured Games
 
-| Crumbling Castle | Dungeon Bodega Simulator | Lucky Break |  
+| Crumbling Castle | Dungeon Bodega Simulator | Lucky Break |
 | :-------:| :-------: | :-------: |
-| ![Crumbling Castle](/media/thumbnail-game-crumbling-castle.png) | ![Dungeon Bodega Simulator](/media/thumbnail-game-dungeon-bodega-simulator.png) | ![Lucky Break](/media/thumbnail-game-lucky-break.png) |
+| ![Crumbling Castle](/game/media/thumbnail-game-crumbling-castle.png) | ![Dungeon Bodega Simulator](/game/media/thumbnail-game-dungeon-bodega-simulator.png) | ![Lucky Break](/game/media/thumbnail-game-lucky-break.png) |
 | [Play on itch.io](https://maaack.itch.io/crumbling-castle) |  [Play on Steam](https://store.steampowered.com/app/3458180/Dungeon_Bodega_Simulator/)  | [Play on Steam](https://store.steampowered.com/app/4155880/Lucky_Break/)  |
 
-[All Shared Games](/docs/GamesMade.md)  
+[All Shared Games](/docs/game/GamesMade.md)
 
 ## Community
 
-Join the [Discord server](https://discord.gg/AyZrJh5AMp) and share your work with others. It's also a space for getting or giving feedback, and asking for help. 
+Join the [Discord server](https://discord.gg/AyZrJh5AMp) and share your work with others. It's also a space for getting or giving feedback, and asking for help.
 
 ## Links
-[Attribution](/addons/maaacks_scene_loader/ATTRIBUTION.md)  
-[License](/addons/maaacks_scene_loader/LICENSE.txt)  
-[Godot Asset Store](https://store.godotengine.org/asset/maaack/maaacks-scene-loader/)  
-[Godot Asset Library](https://godotengine.org/asset-library/asset/2896)  
+[Attribution](/addons/maaacks_scene_loader/ATTRIBUTION.md)
+[License](/addons/maaacks_scene_loader/LICENSE.txt)
+[Godot Asset Store](https://store.godotengine.org/asset/maaack/maaacks-scene-loader/)
+[Godot Asset Library](https://godotengine.org/asset-library/asset/2896)

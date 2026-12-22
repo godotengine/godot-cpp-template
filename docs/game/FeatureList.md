@@ -6,7 +6,7 @@ This page provides a list of the features available with *Maaack's Game Template
 
 The `base/` folder holds the core components of the menus application.
 
--   Main Menu    
+-   Main Menu
 -   Options Menus
 -   Pause Menu
 -   Credits
@@ -30,8 +30,8 @@ The `extras/` folder holds components that extend the core application.
 -   Level Progress Manager
 -   Win / Lose Manager
 -   Script for Releasing on [itch.io](https://itch.io/) with [butler](https://itch.io/docs/butler/)
- 
-## Examples 
+
+## Examples
 
 The `examples/` folder contains an example project using inherited scenes from the `base/` and `extras/`.
 
@@ -47,4 +47,4 @@ The `examples/` folder contains an example project using inherited scenes from t
 
 ## Minimal
 
-Users that want a minimal set of features can try *[Maaack's Minimal Game Template](https://github.com/Maaack/Godot-Minimal-Game-Template)* or other options from the [plugin suite](/docs/PluginSuite.md).  
+Users that want a minimal set of features can try *[Maaack's Minimal Game Template](https://github.com/Maaack/Godot-Minimal-Game-Template)* or other options from the [plugin suite](/docs/game/PluginSuite.md).

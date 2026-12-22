@@ -1,9 +1,9 @@
-![Package Icon](/media/ui_sound_controller-icon-black-transparent-256x256.png)  
+![Package Icon](/game/media/ui_sound_controller-icon-black-transparent-256x256.png)
 
 # Godot UI Sound Controller
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/Maaack/Godot-UI-Sound-Controller)
 ![GitHub Release Date](https://img.shields.io/github/release-date/Maaack/Godot-UI-Sound-Controller)
-[![Discord members](https://img.shields.io/discord/772191827570720798.svg?label=&logo=discord&logoColor=ffffff)](https://discord.gg/AyZrJh5AMp)  
+[![Discord members](https://img.shields.io/discord/772191827570720798.svg?label=&logo=discord&logoColor=ffffff)](https://discord.gg/AyZrJh5AMp)
 
 This script and autoload automatically attaches sounds to buttons, tab bars, sliders, and line edits.
 
@@ -11,7 +11,7 @@ For *Godot 4.8* (4.3+ compatible)
 
 [Example on itch.io](https://maaack.itch.io/godot-game-template) of *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)*, which includes additional features.
 
-This addon was originally made for Godot Wild Jam. To avoid ethical concerns and to be compatible with that jam, this repo has a no AI/LLM-generated output policy. Please open an [issue](https://github.com/Maaack/Godot-UI-Sound-Controller/issues) if there is a violation.  
+This addon was originally made for Godot Wild Jam. To avoid ethical concerns and to be compatible with that jam, this repo has a no AI/LLM-generated output policy. Please open an [issue](https://github.com/Maaack/Godot-UI-Sound-Controller/issues) if there is a violation.
 
 ## Objective
 
@@ -19,7 +19,7 @@ Add SFX to all your project's UI elements from one node in 5 minutes.
 
 ### Extras or Components
 
-Users that want additional features can try *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)* or other options from the [plugin suite](/docs/PluginSuite.md).  
+Users that want additional features can try *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)* or other options from the [plugin suite](/docs/game/PluginSuite.md).
 
 ## Installation
 
@@ -43,27 +43,27 @@ Attach the `ui_sound_controller.gd` script to a node that is in a UI scene. Sele
 
 Alternatively, if using the autoload, open `ui_sound_controller.tscn`, select the root node, and assign audio streams to the supported UI events project-wide.
 
-Refer to [Adding UI SFX](/docs/AddingUISFX.md) for more details.
+Refer to [Adding UI SFX](/docs/game/AddingUISFX.md) for more details.
 
 ### More Documentation
 
-[Automatic Updating](/docs/AutomaticUpdating.md)  
+[Automatic Updating](/docs/game/AutomaticUpdating.md)
 
 ## Featured
 
-| Crumbling Castle | Dungeon Bodega Simulator | Lucky Break |  
+| Crumbling Castle | Dungeon Bodega Simulator | Lucky Break |
 | :-------:| :-------: | :-------: |
-| ![Crumbling Castle](/media/thumbnail-game-crumbling-castle.png) | ![Dungeon Bodega Simulator](/media/thumbnail-game-dungeon-bodega-simulator.png) | ![Lucky Break](/media/thumbnail-game-lucky-break.png) |
+| ![Crumbling Castle](/game/media/thumbnail-game-crumbling-castle.png) | ![Dungeon Bodega Simulator](/game/media/thumbnail-game-dungeon-bodega-simulator.png) | ![Lucky Break](/game/media/thumbnail-game-lucky-break.png) |
 | [Play on itch.io](https://maaack.itch.io/crumbling-castle) |  [Play on Steam](https://store.steampowered.com/app/3458180/Dungeon_Bodega_Simulator/)  | [Play on Steam](https://store.steampowered.com/app/4155880/Lucky_Break/)  |
 
-[All Shared Games](/docs/GamesMade.md)  
+[All Shared Games](/docs/game/GamesMade.md)
 
 ## Community
 
-Join the [Discord server](https://discord.gg/AyZrJh5AMp) and share your work with others. It's also a space for getting or giving feedback, and asking for help. 
+Join the [Discord server](https://discord.gg/AyZrJh5AMp) and share your work with others. It's also a space for getting or giving feedback, and asking for help.
 
 ## Links
-[Attribution](/addons/maaacks_ui_sound_controller/ATTRIBUTION.md)  
-[License](/addons/maaacks_ui_sound_controller/LICENSE.txt)  
-[Godot Asset Store](https://store.godotengine.org/asset/maaack/maaacks-ui-sound-controller/)  
-[Godot Asset Library](https://godotengine.org/asset-library/asset/2897)  
+[Attribution](/addons/maaacks_ui_sound_controller/ATTRIBUTION.md)
+[License](/addons/maaacks_ui_sound_controller/LICENSE.txt)
+[Godot Asset Store](https://store.godotengine.org/asset/maaack/maaacks-ui-sound-controller/)
+[Godot Asset Library](https://godotengine.org/asset-library/asset/2897)
